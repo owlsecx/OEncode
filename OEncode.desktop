@@ -1,0 +1,13 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OEncode
+GenericName=CTF Encode/Decode Chain Engine
+Comment=CTF encode/decode chain engine — auto-detect, recursive unwrap, Base58, Gzip+B64, XOR/Caesar brute (CLI; distinct from OConvertX)
+Exec=OEncode
+Icon=/usr/share/icons/Owl.png
+Terminal=true
+Categories=OCipher;
+Keywords=OEncode;owlsec;security;cipher;ctf;encode;decode;
+StartupNotify=true
