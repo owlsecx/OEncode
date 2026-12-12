@@ -6,7 +6,7 @@
 # A CLI chain/auto-detect engine, distinct from the OConvertX GUI suite.
 # Standard library only.
 
-__version__ = "v1.1"
+__version__ = "v1.0"
 __author__  = "khaled.s.haddad"
 __website__ = "owlsec.org"
 __license__ = "GPL-3.0"

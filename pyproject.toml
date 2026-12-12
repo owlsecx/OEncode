@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "oencode"
-version = "1.1"
+version = "1.0"
 description = "CTF encode/decode chain engine — auto-detect, recursive unwrap, XOR/Caesar brute, and a wide codec library (CLI)"
 readme = "README.md"
 requires-python = ">=3.8"

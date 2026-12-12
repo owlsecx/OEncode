@@ -6,7 +6,7 @@ from typing import Any, List
 
 from .color_engine import C, clr, tw
 
-VERSION   = "v1.1"
+VERSION   = "v1.0"
 
 
 TOOL      = "OEncode"
