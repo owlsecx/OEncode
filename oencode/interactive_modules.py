@@ -566,7 +566,7 @@ def mod_auto() -> None:
 
     print(clr("─" * min(tw(), 70), C.CYAN))
 
-    # Recursive multi-layer unwrap
+    # NEW v1.1 — recursive multi-layer unwrap
     if hits and hits[0]["confidence"] >= 0.25:
         nfo("Recursive unwrap (best-path layers)…")
         layers = recursive_unwrap(text)

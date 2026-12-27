@@ -54,6 +54,8 @@ Examples:
                    help="Decode with codec (same names as --encode)")
     p.add_argument("--auto", action="store_true",
                    help="Auto-detect encoding and recursively unwrap")
+    p.add_argument("--batch", metavar="PATH",
+                   help="Auto-detect & decode every line of a file into a table")
     p.add_argument("--json", action="store_true", help="JSON output for scripting")
     p.add_argument("--no-color", action="store_true", help="Disable ANSI colors")
     return p
@@ -75,6 +77,37 @@ _CLI_DEC = {
 }
 
 
+def _cli_batch(path: str, as_json: bool) -> int:
+    try:
+        lines = Path(path).read_text(encoding="utf-8", errors="replace").splitlines()
+    except Exception as exc:
+        print(clr(f"[\u2718] Cannot read file: {exc}", C.RED), file=sys.stderr)
+        return 2
+    rows = []
+    for ln in lines:
+        s = ln.strip()
+        if not s:
+            continue
+        hits = auto_detect(s)
+        if hits:
+            h = hits[0]
+            rows.append((s, h["decoder"], h["confidence"], h["result"]))
+        else:
+            rows.append((s, "-", 0.0, ""))
+    if as_json:
+        print(json.dumps({"tool": TOOL, "version": VERSION, "file": path,
+                          "results": [{"input": a, "decoder": b, "confidence": c, "result": d}
+                                      for a, b, c, d in rows]}, ensure_ascii=False, indent=2))
+        return 0
+    print(clr(f"  OEncode {VERSION} — batch auto-decode: {path}  ({len(rows)} lines)", C.CYAN + C.BOLD))
+    print(f"  {'INPUT':<24} {'DECODER':<12} {'CONF':>5}  RESULT")
+    for a, b, c, d in rows:
+        ina = a if len(a) <= 24 else a[:23] + "\u2026"
+        res = d if len(d) <= 40 else d[:39] + "\u2026"
+        print(f"  {ina:<24} {b:<12} {c:>5.2f}  {res}")
+    return 0
+
+
 def main() -> None:
     _setup_signal()
     parser = build_arg_parser()
@@ -84,6 +117,9 @@ def main() -> None:
         for attr in ("RED","GREEN","YELLOW","CYAN","WHITE","BOLD","RESET",
                      "MAGENTA","BLUE","DIM","ORANGE","ITALIC"):
             setattr(C, attr, "")
+
+    if args.batch:
+        sys.exit(_cli_batch(args.batch, args.json))
 
     text = args.text or ""
     if args.file:

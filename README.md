@@ -10,11 +10,11 @@ Base64 · Base32 · Base58 · hex · URL · HTML · ROT · gzip · auto-detect a
   <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Python 3.8+"/>
   <img src="https://img.shields.io/badge/Deps-stdlib%20only-0a0a0a?style=flat-square&labelColor=b30000" alt="Deps stdlib only"/>
   <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 2.0.0"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/owlsecx/OEncode/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://github.com/owlsecx/OEncode/releases/tag/v2.0.0"><b>⬇️ Download v2.0.0</b></a> ·
   <a href="https://owlsec.org"><b>owlsec.org</b></a>
 </p>
 
@@ -67,6 +67,8 @@ keyboard and I just need the answer.
   JWT, uuencode, and gzip+Base64.
 - **Brute force** — XOR and Caesar brute modes for quick key recovery.
 - **Scriptable** — one-shot `--encode` / `--decode` / `--auto` with `--json` output
+- **Batch auto-decode** — `--batch FILE` detects and decodes every line of a file into
+  one table (decoder, confidence and result per line; `--json` for machine output)
   and `--file` input for pipelines.
 - **Interactive TUI** — a menu-driven mode when run with no arguments.
 
@@ -83,7 +85,7 @@ keyboard and I just need the answer.
 ## 📥 Install / Download
 
 **Prebuilt Linux x86-64 binary** — download `OEncode` from the
-[v1.0 release](https://github.com/owlsecx/OEncode/releases/tag/v1.0):
+[v2.0.0 release](https://github.com/owlsecx/OEncode/releases/tag/v2.0.0):
 
 ```bash
 chmod +x OEncode
